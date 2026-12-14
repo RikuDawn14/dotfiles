@@ -70,6 +70,16 @@ bindkey '^[[C' forward-char
 
 
 # =========================
+# zsh-syntax-highlighting
+# =========================
+
+# Syntax highlighting for commands
+if [ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
+
+
+# =========================
 # Shell Behavior Tweaks
 # =========================
 
