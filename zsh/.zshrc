@@ -3,10 +3,10 @@
 # =========================
 
 # Default editor (used by git, crontab, etc.)
-export EDITOR=vim
+export EDITOR=nvim
 
 # Ensure proper color support
-export TERM=xterm-256color
+# export TERM=xterm-256color
 
 
 # =========================
@@ -70,16 +70,6 @@ bindkey '^[[C' forward-char
 
 
 # =========================
-# zsh-syntax-highlighting
-# =========================
-
-# Syntax highlighting for commands
-if [ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
-  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
-
-
-# =========================
 # Shell Behavior Tweaks
 # =========================
 
@@ -98,6 +88,8 @@ setopt correct
 alias ll='ls -lah'
 alias la='ls -A'
 alias l='ls -CF'
+alias lt='eza --tree --level=2 --icons'
+alias lta='eza --tree --level=3 --all --icons'
 
 # Git shortcuts
 alias gs='git status'
@@ -110,14 +102,13 @@ alias gp='git push'
 # fzf Integration (optional)
 # =========================
 
-# Adds fuzzy search for Ctrl+R (history) and tab completion
-if [ -f /usr/share/fzf/key-bindings.zsh ]; then
-  source /usr/share/fzf/key-bindings.zsh
+if command -v fzf >/dev/null 2>&1; then
+    source <(fzf --zsh)
 fi
 
-if [ -f /usr/share/fzf/completion.zsh ]; then
-  source /usr/share/fzf/completion.zsh
-fi
+# Optional: directory preview for Alt+C
+# Requires eza
+# export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always {}'"
 
 
 # =========================
@@ -137,12 +128,24 @@ fi
 # Prompt Configuration
 # =========================
 
+setopt PROMPT_SUBST
+
 # Use Starship prompt if installed (fast + minimal)
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 else
   # Fallback prompt (username@host:path)
   PROMPT='%F{cyan}%n@%m%f:%F{yellow}%~%f %# '
+fi
+
+
+# =========================
+# zsh-syntax-highlighting
+# =========================
+
+# Syntax highlighting for commands
+if [ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
 
 
