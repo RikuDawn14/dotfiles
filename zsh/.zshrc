@@ -91,6 +91,9 @@ alias l='ls -CF'
 alias lt='eza --tree --level=2 --icons'
 alias lta='eza --tree --level=3 --all --icons'
 
+# Neovim
+alias nv='nvim'
+
 # Git shortcuts
 alias gs='git status'
 alias ga='git add'
