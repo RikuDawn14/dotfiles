@@ -1,52 +1,79 @@
 return {
-    {
-        "nvim-treesitter/nvim-treesitter",
+  {
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
+    build = ":TSUpdate",
 
-        build = ":TSUpdate",
+    config = function()
+      -- Initialize Treesitter with its default settings.
+      require("nvim-treesitter").setup()
 
-        event = { "BufReadPost", "BufNewFile" },
+      -- Parsers for languages used in the configuration.
+      require("nvim-treesitter").install({
+        -- Shell
+        "bash",
 
-        config = function()
-            require("nvim-treesitter.config").setup({
-                ensure_installed = {
-                    "bash",
-                    "dockerfile",
-                    "gitignore",
-                    "json",
-                    "lua",
-                    "markdown",
-                    "markdown_inline",
-                    "python",
-                    "regex",
-                    "toml",
-                    "vim",
-                    "vimdoc",
-                    "yaml",
-                },
+        -- C / C++
+        "c",
+        "cpp",
 
-                    sync_install = false,
-                
-                    auto_install = true,
-                
-                    highlight = {
-                        enable = true,
-                    },
-                
-                    indent = {
-                        enable = true,
-                    },
-                
-                    incremental_selection = {
-                        enable = true,
-                
-                        keymaps = {
-                            init_selection = "<C-space>",
-                            node_incremental = "<C-space>",
-                            scope_incremental = false,
-                            node_decremental = "<bs>",
-                        },
-                    },
-            })
+        -- Java
+        "java",
+
+        -- JavaScript / JSX
+        "javascript",
+        "jsdoc",
+        "jsx",
+
+        -- Lua
+        "lua",
+        "luadoc",
+
+        -- Python
+        "python",
+
+        -- Web and configuration
+        "css",
+        "html",
+        "json",
+        "markdown",
+        "markdown_inline",
+        "toml",
+        "yaml",
+
+        -- Other
+        "diff",
+        "gitcommit",
+        "gitignore",
+        "query",
+        "vim",
+        "vimdoc",
+        })
+      -- Enable Treesitter highlighting for supported filetypes.
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = {
+          "bash",
+          "c",
+          "cpp",
+          "java",
+          "javascript",
+          "javascriptreact",
+          "css",
+          "html",
+          "json",
+          "lua",
+          "markdown",
+          "python",
+          "query",
+          "toml",
+          "vim",
+          "yaml",
+        },
+        callback = function()
+          pcall(vim.treesitter.start)
         end,
-    },
+      })
+    end,
+  },
 }
