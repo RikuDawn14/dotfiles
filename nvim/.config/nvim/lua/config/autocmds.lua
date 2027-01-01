@@ -15,6 +15,7 @@ autocmd("FileType", {
     "css",
     "html",
     "yaml",
+    "lua",
   },
   callback = function()
     vim.opt_local.tabstop = 2
