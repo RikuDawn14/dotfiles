@@ -5,37 +5,47 @@ local keymap = vim.keymap
 
 -- Search
 keymap.set("n", "<leader>h", "<cmd>nohlsearch<cr>", {
-    desc = "Clear search highlighting",
+  desc = "Clear search highlighting",
 })
+
+-- Toggle spell checking
+vim.keymap.set("n", "<leader>us", function()
+  vim.opt.spell = not vim.opt.spell
+end, { desc = "Toggle Spell Check" })
 
 -- Whitespace
 keymap.set("n", "<leader>l", function()
-    vim.opt.list = not vim.opt.list:get()
+  vim.opt.list = not vim.opt.list:get()
 end, {
-    desc = "Toggle whitespace visibility",
+  desc = "Toggle whitespace visibility",
 })
 
 -- Window navigation
 keymap.set("n", "<C-h>", "<C-w>h", {
-    desc = "Move to left window",
+  desc = "Move to left window",
 })
 keymap.set("n", "<C-j>", "<C-w>j", {
-    desc = "Move to lower window",
+  desc = "Move to lower window",
 })
 keymap.set("n", "<C-k>", "<C-w>k", {
-    desc = "Move to upper window",
+  desc = "Move to upper window",
 })
 keymap.set("n", "<C-l>", "<C-w>l", {
-    desc = "Move to right window",
+  desc = "Move to right window",
 })
 
 -- File management
 keymap.set("n", "<leader>w", "<cmd>write<cr>", {
-    desc = "Save file",
+  desc = "Save file",
 })
 keymap.set("n", "<leader>q", "<cmd>quit<cr>", {
-    desc = "Quit Neovim",
+  desc = "Quit Neovim",
 })
 keymap.set("n", "<C-s>", "<cmd>write<cr>", {
-    desc = "Save file",
+  desc = "Save file",
 })
+
+-- Open LazyGit.
+vim.keymap.set("n", "<leader>gg", function()
+  Snacks.lazygit()
+end, { desc = "LazyGit" })

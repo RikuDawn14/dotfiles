@@ -16,6 +16,17 @@ return {
         show_hidden = true,
       },
 
+      float = {
+        padding = 2,
+        max_width = 100,
+        max_height = 30,
+        border = "rounded",
+
+        win_options = {
+          winblend = 0,
+        },
+      },
+
       keymaps = {
         ["g?"] = "actions.show_help",
         ["<CR>"] = "actions.select",
@@ -34,14 +45,11 @@ return {
 
     keys = {
       {
-        "-",
-        "<CMD>Oil<CR>",
-        desc = "Open Parent Directory",
-      },
-      {
         "<leader>e",
-        "<CMD>Oil<CR>",
-        desc = "Open File Explorer",
+        function()
+          require("oil").toggle_float()
+        end,
+        desc = "Open Oil (Float)",
       },
     },
   },

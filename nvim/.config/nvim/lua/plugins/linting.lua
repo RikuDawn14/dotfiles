@@ -17,6 +17,11 @@ return {
         yaml = { "yamllint" },
       }
 
+      -- Automatically lint buffers on relevant events
+      local lint_group = vim.api.nvim_create_augroup("Linting", {
+        clear = true,
+      })
+
       vim.api.nvim_create_autocmd({
         "BufReadPost",
         "BufWritePost",
@@ -26,6 +31,8 @@ return {
           lint.try_lint()
         end,
       })
+
+      lint.try_lint()
     end,
   },
 }
