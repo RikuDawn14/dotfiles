@@ -1,5 +1,3 @@
--- bootstrap lazy.nvim, LazyVim and your plugins
-
 -- Set leader keys
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"

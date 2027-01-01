@@ -1,5 +1,3 @@
-
-
 return {
   {
     "saghen/blink.cmp",
@@ -7,6 +5,7 @@ return {
       "rafamadriz/friendly-snippets",
     },
     version = "1.*",
+    event = "InsertEnter",
     opts = {
       keymap = {
         preset = "default",

@@ -4,10 +4,6 @@
 
 local opt = vim.opt
 
--- Leader keys
-vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
-
 -- UI
 opt.number = true
 opt.relativenumber = true
@@ -56,6 +52,10 @@ opt.clipboard = vim.env.SSH_CONNECTION and "" or "unnamedplus"
 opt.splitbelow = true
 opt.splitright = true
 
+-- Spell checking
+vim.opt.spell = false
+vim.opt.spelllang = "en_us"
+
 -- Completion
 opt.completeopt = "menu,menuone,noselect"
 opt.pumheight = 10
@@ -66,6 +66,8 @@ opt.listchars = {
   tab = ">-",
   trail = "·",
   nbsp = "␣",
+  extends = "…",
+  precedes = "…",
 }
 
 -- General

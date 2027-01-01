@@ -9,30 +9,31 @@ return {
       signs = true,
       keywords = {
         FIX = {
-          icon = " ",
+          icon = " ",
           color = "error",
           alt = { "FIXME", "BUG", "FIXIT", "ISSUE" },
         },
         TODO = {
-          icon = " ",
+          icon = "󰱒",
           color = "info",
+          alt = { "todo", "ToDo" },
         },
         HACK = {
-          icon = " ",
+          icon = "󱌣",
           color = "warning",
         },
         WARN = {
-          icon = " ",
+          icon = "",
           color = "warning",
           alt = { "WARNING", "XXX" },
         },
         PERF = {
-          icon = " ",
+          icon = "󰓅",
           color = "default",
           alt = { "OPTIM", "OPTIMIZE", "PERFORMANCE" },
         },
         NOTE = {
-          icon = " ",
+          icon = "󰋼",
           color = "hint",
           alt = { "INFO" },
         },
@@ -52,16 +53,6 @@ return {
           require("todo-comments").jump_prev()
         end,
         desc = "Previous Todo Comment",
-      },
-      {
-        "<leader>xt",
-        "<cmd>Trouble todo toggle<cr>",
-        desc = "Todo Comments",
-      },
-      {
-        "<leader>fT",
-        "<cmd>TodoFzfLua<cr>",
-        desc = "Find Todo Comments",
       },
     },
   },

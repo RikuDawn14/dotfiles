@@ -7,7 +7,7 @@ return {
     cmd = "FzfLua",
 
     opts = {
-      { "default-title" },
+      "default-title",
 
       files = {
         prompt = "Files❯ ",

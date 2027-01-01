@@ -15,17 +15,17 @@ return {
       ai.setup({
         n_lines = 50,
         custom_textobjects = {
-          o = require("mini.ai").gen_spec.treesitter({
+          o = ai.gen_spec.treesitter({
             a = "@block.outer",
             i = "@block.inner",
           }),
 
-          f = require("mini.ai").gen_spec.treesitter({
+          f = ai.gen_spec.treesitter({
             a = "@function.outer",
             i = "@function.inner",
           }),
 
-          c = require("mini.ai").gen_spec.treesitter({
+          c = ai.gen_spec.treesitter({
             a = "@class.outer",
             i = "@class.inner",
           }),
