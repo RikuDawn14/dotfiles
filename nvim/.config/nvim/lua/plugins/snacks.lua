@@ -12,7 +12,7 @@ return {
         only_current = false,
 
         animate = {
-          enabled = false,
+          enabled = true,
         },
       },
 
